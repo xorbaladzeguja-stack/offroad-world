@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#07090c" />
+  <title>OFFROAD WORLD: 4X4 ADVENTURE</title>
+</head>
+<body data-state="loading">
+  <canvas id="game"></canvas>
+
+  <!-- LOADING -->
+  <div id="loading" class="screen show">
+    <div class="logo center">OFFROAD<br>WORLD</div>
+    <div class="sub">4X4 ADVENTURE</div>
+    <div class="bar"><i id="loadbar"></i></div>
+    <div id="loadtxt">იტვირთება…</div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="menu" class="screen">
+    <div class="menuwrap">
+      <div class="logo">OFFROAD<br>WORLD</div>
+      <div class="sub">4X4 ADVENTURE</div>
+      <button id="btnPlay" class="btn primary">▶ თამაში</button>
+      <button id="btnGarage" class="btn">🔧 ავტოფარეხი</button>
+      <button id="btnSettings" class="btn">⚙ პარამეტრები</button>
+      <div class="coinsline">🪙 <span class="coinsv">0</span></div>
+    </div>
+    <div class="ver">პროტოტიპი v0.1</div>
+  </div>
+
+  <!-- GARAGE -->
+  <div id="garage" class="screen">
+    <div class="panel side">
+      <h2 id="carname">ROCK CRAWLER</h2>
+      <div class="coinsline">🪙 <span class="coinsv">0</span></div>
+      <h3>გაუმჯობესება</h3>
+      <div id="upgrades"></div>
+      <h3>საღებავი</h3>
+      <div id="swatches"></div>
+      <button id="btnGarageBack" class="btn">← უკან</button>
+    </div>
+    <div class="hint">გადაადგილე თითი ეკრანზე მანქანის დასატრიალებლად</div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settings" class="screen center-screen">
+    <div class="panel mid">
+      <h2>პარამეტრები</h2>
+      <div id="setrows"></div>
+      <div class="note">გრაფიკის შეცვლა გადატვირთავს თამაშს.</div>
+      <button id="btnSettingsBack" class="btn">← უკან</button>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pause" class="screen center-screen">
+    <div class="panel mid">
+      <h2>პაუზა</h2>
+      <button id="btnResume" class="btn primary">▶ გაგრძელება</button>
+      <button id="btnRespawn" class="btn">↺ დაბრუნება საწყის წერტილში</button>
+      <button id="btnToMenu" class="btn">☰ მთავარი მენიუ</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="hudTL">
+      <div class="hpline"><span>🛠</span><div class="barbg"><i id="hpbar"></i></div></div>
+      <div class="coinsline">🪙 <span class="coinsv">0</span></div>
+      <div id="clock">☀ 10:00</div>
+      <div id="weather"></div>
+    </div>
+    <canvas id="minimap" width="140" height="140"></canvas>
+    <div id="speedo"><b id="spd">0</b><small>კმ/სთ</small><div id="gear">N</div></div>
+    <div id="toast"></div>
+  </div>
+
+  <!-- TOUCH CONTROLS -->
+  <div id="controls">
+    <div class="ctop">
+      <button class="cbtn sm" data-act="cam">📷</button>
+      <button class="cbtn sm" data-act="lights">💡</button>
+      <button class="cbtn sm" data-act="repair">🔧</button>
+      <button class="cbtn sm" data-act="unflip">⟲</button>
+      <button class="cbtn sm" data-act="pause">⏸</button>
+    </div>
+    <div class="cgroup left">
+      <button class="cbtn" data-act="left">◀</button>
+      <button class="cbtn" data-act="right">▶</button>
+    </div>
+    <div class="cgroup right">
+      <button class="cbtn hb" data-act="hand">HB</button>
+      <button class="cbtn" data-act="brake">▼</button>
+      <button class="cbtn big" data-act="gas">▲</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
